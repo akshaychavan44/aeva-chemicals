@@ -706,6 +706,7 @@
     const faded = $$(".cap-words:not(.cap-words--lit) li", section);
     const lit = $$(".cap-words--lit li", section);
     const bar = $(".cap-bar", section);
+    const stage = $(".cap-stage", section);
     const n = faded.length;
     section.style.setProperty("--cap-steps", n - 1);
     section.classList.add("is-pinned");
@@ -717,7 +718,7 @@
     function render() {
       queued = false;
       const r = section.getBoundingClientRect();
-      const span = r.height - innerHeight;
+      const span = r.height - stage.offsetHeight;
       const p = span > 0 ? Math.min(Math.max(-r.top / span, 0), 1) * (n - 1) : 0;
       const i = Math.min(Math.floor(p), n - 2);
       const t = ease(p - i);
