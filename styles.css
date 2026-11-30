@@ -427,7 +427,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .capabilities.is-pinned::after {
   content: "";
   display: block;
-  height: calc(var(--cap-steps, 5) * var(--cap-step-distance, 42svh));
+  height: calc(var(--cap-steps, 5) * 42svh);
 }
 .capabilities.is-pinned .cap-stage { position: sticky; top: 0; }
 .capabilities .eyebrow { color: var(--leaf); }
@@ -461,8 +461,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .cap-words--lit { margin-top: calc(var(--row) * .07); }
 .cap-words--lit span { color: var(--emerald); }
 @media (max-width: 760px) {
-  .capabilities { --cap-step-distance: 24svh; }
-  .cap-stage { --fs: clamp(19px, 6.2vw, 30px); padding-top: 76px; }
+  .capabilities.is-pinned::after { display: none; }
+  .capabilities.is-pinned .cap-stage { position: static; }
+  .cap-stage { --fs: clamp(19px, 6.2vw, 30px); padding-top: 40px; }
   .cap-line { flex-direction: column; gap: 0; margin-block: 28px 0; }
   .cap-side, .cap-side--l { height: auto; display: block; text-align: center; transform: none; }
   .cap-side > span { display: inline; }
