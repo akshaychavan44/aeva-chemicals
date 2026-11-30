@@ -570,7 +570,7 @@
   };
   Promise.race([
     document.fonts?.ready ?? Promise.resolve(),
-    new Promise(resolve => setTimeout(resolve, 1200)),
+    new Promise(resolve => setTimeout(resolve, 600)),
   ]).then(start);
   document.fonts?.ready.then(setRotWidth);
   addEventListener("resize", setRotWidth);

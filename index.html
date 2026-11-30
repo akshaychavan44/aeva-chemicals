@@ -60,7 +60,10 @@
     (() => {
       const loader = document.getElementById("aevaCinematicLoader");
       const skipIntro = matchMedia("(prefers-reduced-motion: reduce)");
-      if (location.hash === "#inquiry" || skipIntro.matches) {
+      // Play the intro once per browser tab visit; coming back to the home page skips it.
+      let seen = false;
+      try { seen = sessionStorage.getItem("aeva-intro-seen") === "1"; sessionStorage.setItem("aeva-intro-seen", "1"); } catch {}
+      if (seen || location.hash === "#inquiry" || skipIntro.matches) {
         loader.remove();
         return;
       }

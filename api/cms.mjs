@@ -91,6 +91,9 @@ export default async function handler(req, res) {
         return res.end(Buffer.from(image.bytes, "base64"));
       }
       const rows = await sql`select key, data from aeva_content`;
+      // The public pages share one copy cached at Vercel's edge for a minute (served stale while it
+      // refreshes), so visitors rarely wait on the database. The admin asks with ?fresh=1 to skip it.
+      if (!req.query.fresh) res.setHeader("Cache-Control", "public, max-age=0, s-maxage=60, stale-while-revalidate=600");
       return res.json(rows);
     }
 

@@ -512,7 +512,7 @@
     show("screen-editor");
     setStatus("Loading…");
     const [{ data: rows, error }, base] = await Promise.all([
-      request(),
+      request("?fresh=1"),
       fetch("../data/content.json", { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).catch(() => null),
     ]);
     if (error) { setStatus(`Couldn’t load the content: ${error}`, "error"); return; }
