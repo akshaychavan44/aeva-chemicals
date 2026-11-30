@@ -413,8 +413,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
    the names scroll up through a tilted gold bar (script.js)
    ========================================================= */
 .capabilities {
-  position: relative; color: var(--cream); overflow: clip;
-  background: #000; /* black, so it reads as a new section after the emerald hero */
+  position: relative; color: var(--ink); overflow: clip;
+  background: var(--cream); /* same cream as the formulation section below */
 }
 .cap-stage {
   --fs: clamp(20px, min(3.95vw, calc((100svh - 190px) / 8.2)), 76px); /* as large as the width and the screen height allow */
@@ -425,14 +425,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .capabilities.is-pinned { height: calc(100svh + var(--cap-steps, 5) * 42svh); }
 .capabilities.is-pinned .cap-stage { position: sticky; top: 0; height: 100svh; }
-.capabilities .eyebrow { color: var(--cream-soft); }
+.capabilities .eyebrow { color: var(--leaf); }
 .cap-line {
   display: flex; align-items: center; justify-content: center; gap: clamp(10px, 1.3vw, 20px);
   margin-block: calc(var(--row) * 3.6) calc(var(--row) * 3.6 - 32px);
   font: 600 var(--fs)/1.2 "Jost", system-ui, sans-serif; letter-spacing: -.01em; text-transform: uppercase;
 }
 /* one row tall in the layout, so the stacked lines never push the section taller */
-.cap-side { height: var(--row); display: flex; flex-direction: column; justify-content: center; color: var(--gold); white-space: nowrap; line-height: 1.04; }
+.cap-side { height: var(--row); display: flex; flex-direction: column; justify-content: center; color: var(--leaf); white-space: nowrap; line-height: 1.04; }
 .cap-side > span { display: block; }
 /* the side text's last line sits on the bar's line: "… for [industry]" */
 .cap-side--l { text-align: right; transform: translateY(-1.04em); }
@@ -446,12 +446,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .cap-words { list-style: none; margin: 0; padding: 0; }
 .cap-words li { height: var(--row); white-space: nowrap; will-change: transform, opacity; }
-.cap-words a, .cap-words span { display: block; padding-inline: .4em; color: rgba(244, 241, 232, .24); transition: color .3s; }
-.cap-words a:hover, .cap-words a:focus-visible { color: rgba(244, 241, 232, .6); }
+.cap-words a, .cap-words span { display: block; padding-inline: .4em; color: rgba(22, 33, 28, .24); transition: color .3s; }
+.cap-words a:hover, .cap-words a:focus-visible { color: rgba(22, 33, 28, .6); }
 .cap-bar {
   position: absolute; inset: calc(var(--row) * -.07) 0; overflow: hidden; pointer-events: none;
   background: var(--gold); transform: rotate(-2deg);
-  box-shadow: 0 14px 34px rgba(4, 30, 22, .35);
+  box-shadow: 0 14px 34px rgba(4, 30, 22, .18);
 }
 .cap-words--lit { margin-top: calc(var(--row) * .07); }
 .cap-words--lit span { color: var(--emerald); }
