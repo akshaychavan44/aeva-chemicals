@@ -3,6 +3,7 @@ import { promisify } from "node:util";
 import { neon } from "@neondatabase/serverless";
 
 import { withInquiryTable } from "../lib/inquiries.mjs";
+import { clearAttempts, takeAttempt } from "../lib/rate-limit.mjs";
 
 const scrypt = promisify(scryptCallback);
 const editableKeys = new Set(["whatwedo", "careers"]);
@@ -104,12 +105,18 @@ export default async function handler(req, res) {
     if (!configured) return res.status(503).json({ error: "Admin settings are incomplete." });
     const { action, ...body } = req.body || {};
     if (action === "login") {
+      const wait = await takeAttempt(sql, req, "login");
+      if (wait) {
+        res.setHeader("Retry-After", String(wait));
+        return res.status(429).json({ error: `Too many sign-in attempts. Try again in ${Math.ceil(wait / 60)} minute(s).` });
+      }
       const loginHash = await storedHash(sql);
       const emailOk = matches(body.email?.toLowerCase?.(), email);
       const passwordOk = loginHash ? await verifyPassword(body.password, loginHash) : matches(body.password, password);
       if (!emailOk || !passwordOk) {
         return res.status(401).json({ error: "That email and password don’t match." });
       }
+      await clearAttempts(sql, req, "login");
       newSession(loginHash);
       return res.json({ user: { email } });
     }

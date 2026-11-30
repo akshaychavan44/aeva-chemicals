@@ -20,6 +20,10 @@
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...details, id })
       });
+      if (response.status === 429) {
+        status.textContent = "You've sent several inquiries recently. Please try again later or email info@aevachemicals.com.";
+        return;
+      }
       if (!response.ok || !(await response.json()).received) throw new Error();
       status.textContent = "Thank you. The Aeva Chemicals team has received your inquiry.";
       form.reset();

@@ -23,3 +23,11 @@ create table if not exists aeva_admin_auth (
   password_hash text not null,
   updated_at timestamptz not null default now()
 );
+
+-- Per-client attempt counter (hashed IP) for admin sign-in (5 per 15 minutes) and the contact
+-- form (5 per hour). Created automatically on first use if missing.
+create table if not exists aeva_rate_limits (
+  client text primary key,
+  attempts integer not null,
+  window_start timestamptz not null default now()
+);
