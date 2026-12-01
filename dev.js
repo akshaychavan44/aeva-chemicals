@@ -23,9 +23,16 @@ const MIME = {
 
 let port = Number(process.env.PORT) || 5288;
 
+// Like Vercel: show the site's own 404.html when it exists, plain text otherwise.
 const notFound = (res) => {
-  res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-  res.end('404 Not Found');
+  fs.readFile(path.join(ROOT, '404.html'), (err, page) => {
+    if (err) {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      return res.end('404 Not Found');
+    }
+    res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.end(page);
+  });
 };
 
 // api/cms.mjs is written for Vercel, which parses the query and JSON body and adds
@@ -89,6 +96,8 @@ const server = http.createServer(async (req, res) => {
   // Never serve anything outside the project folder.
   if (filePath !== ROOT && !filePath.startsWith(ROOT + path.sep)) return notFound(res);
   if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) filePath = path.join(filePath, 'index.html');
+  // Like Vercel's cleanUrls: /about serves about.html
+  else if (!path.extname(filePath) && fs.existsSync(filePath + '.html')) filePath += '.html';
 
   fs.readFile(filePath, (err, data) => {
     if (err) return notFound(res);
