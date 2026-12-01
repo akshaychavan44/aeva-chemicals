@@ -209,7 +209,7 @@
   const INQUIRIES = "inquiries", SETTINGS = "settings";
   const REPLY_FROM = "info@aevachemicals.com"; // replies to inquiries are written from this Gmail account
   let view = null;       // INQUIRIES, SETTINGS or a section key
-  let inquiries = null;  // [{ received_at, details }] once loaded, newest first
+  let inquiries = null;  // [{ id, received_at, details }] once loaded, newest first
   let account = "";      // signed-in email
 
   const status = $("#save-status"), saveBtn = $("#save"), discardBtn = $("#discard");
@@ -322,7 +322,7 @@
     ? { day: "numeric", month: "long", year: "numeric", hour: "numeric", minute: "2-digit" }
     : { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
   const tableMessage = (text, loading) => {
-    inqRows.replaceChildren(el("tr", {}, el("td", { colspan: 6, class: "inq-empty" },
+    inqRows.replaceChildren(el("tr", {}, el("td", { colspan: 7, class: "inq-empty" },
       loading ? el("span", { class: "spinner", "aria-hidden": "true" }) : null, text)));
   };
 
@@ -375,8 +375,29 @@
         el("td", { class: "inq-muted", text: d.email, title: d.email }),
         el("td", { text: d.company || "—", title: d.company }),
         el("td", {}, d.industry ? el("span", { class: "inq-tag", text: d.industry }) : "—"),
-        el("td", { class: "inq-muted", text: d.message }));
+        el("td", { class: "inq-muted", text: d.message }),
+        el("td", { class: "inq-row-actions" }, iconBtn("remove", `Delete inquiry from ${d.name || "this sender"}`, e => {
+          e.stopPropagation(); // don't open the side panel
+          deleteInquiry(row, e.currentTarget);
+        }, true)));
     }));
+  }
+
+  // asks first, then removes the inquiry from the database and from the list
+  async function deleteInquiry(row, button) {
+    const who = row.details.name ? `“${row.details.name}”` : "this sender";
+    if (!confirm(`Delete the inquiry from ${who}? This can’t be undone.`)) return false;
+    if (button) button.disabled = true;
+    const { error } = await request("", { action: "delete-inquiry", id: row.id });
+    if (error) {
+      if (button) button.disabled = false;
+      alert(`Couldn’t delete the inquiry: ${error}`);
+      return false;
+    }
+    inquiries = inquiries.filter(r => r.id !== row.id);
+    renderNav();
+    renderInquiries();
+    return true;
   }
 
   // wa.me needs the number with its country code; numbers typed without one are taken to be Indian
@@ -387,7 +408,8 @@
     return digits.length >= 11 && digits.length <= 15 ? digits : "";
   }
 
-  function openInquiry({ received_at, details: d }) {
+  function openInquiry(row) {
+    const { received_at, details: d } = row;
     $("#inq-panel-name").textContent = d.name || "(no name)";
     $("#inq-panel-date").textContent = `Received ${when(received_at, true)}`;
     const rows = [["Company", d.company], ["Email", d.email], ["Phone", d.phone], ["Industry", d.industry]];
@@ -411,6 +433,9 @@
     if (tel) actions.push(el("a", { class: "btn btn--ghost btn--small", href: `tel:${tel}`, text: "Call" }));
     const wa = whatsappNumber(d.phone);
     if (wa) actions.push(el("a", { class: "btn btn--ghost btn--small", href: `https://wa.me/${wa}?text=${encodeURIComponent(greeting)}`, target: "_blank", rel: "noopener", text: "WhatsApp" }));
+    actions.push(el("button", { type: "button", class: "btn btn--danger btn--small", text: "Delete", onclick: async e => {
+      if (await deleteInquiry(row, e.currentTarget)) panel.close();
+    } }));
     $("#inq-panel-actions").replaceChildren(...actions);
     panel.showModal();
   }

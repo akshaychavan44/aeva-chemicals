@@ -79,7 +79,7 @@ export default async function handler(req, res) {
       if (!sql) return res.status(503).json({ error: "Database is not configured." });
       if (req.query.action === "inquiries") {
         if (!user) return res.status(401).end();
-        const rows = await withInquiryTable(sql, () => sql`select received_at, details from aeva_inquiries order by received_at desc`);
+        const rows = await withInquiryTable(sql, () => sql`select id, received_at, details from aeva_inquiries order by received_at desc`);
         return res.json(rows);
       }
       if (req.query.image) {
@@ -156,6 +156,12 @@ export default async function handler(req, res) {
       }
       await sql`insert into aeva_content (key, data) values (${body.key}, ${JSON.stringify(body.data)}::jsonb)
         on conflict (key) do update set data = excluded.data, updated_at = now()`;
+      return res.json({});
+    }
+    if (action === "delete-inquiry") {
+      if (typeof body.id !== "string" || !/^[0-9a-f-]{36}$/i.test(body.id)) return res.status(400).json({ error: "Invalid inquiry." });
+      const deleted = await withInquiryTable(sql, () => sql`delete from aeva_inquiries where id = ${body.id}::uuid returning id`);
+      if (!deleted.length) return res.status(404).json({ error: "That inquiry was already deleted." });
       return res.json({});
     }
     return res.status(400).json({ error: "Unknown admin action." });
