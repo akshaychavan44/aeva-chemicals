@@ -14,9 +14,7 @@
     status.hidden = false;
     status.textContent = "Sending your inquiry…";
     try {
-      const endpoint = location.hostname === "akshaychavan44.github.io"
-        ? "https://aeva-chemicals.vercel.app/api/inquiry" : "/api/inquiry";
-      const response = await fetch(endpoint, {
+      const response = await fetch("/api/inquiry", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...details, id })
       });

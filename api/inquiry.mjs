@@ -9,12 +9,8 @@ export default async function inquiry(req, res) {
     res.end(JSON.stringify(value));
   };
   const origin = req.headers.origin;
-  if (origin === "https://akshaychavan44.github.io") {
-    res.setHeader("Access-Control-Allow-Origin", origin);
-    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
-    res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
-    res.setHeader("Vary", "Origin");
-  } else if (origin && origin !== `https://${req.headers.host}` &&
+  // only the site itself (or a local dev server) may submit inquiries
+  if (origin && origin !== `https://${req.headers.host}` &&
       !(origin === `http://${req.headers.host}` && /^((127\.0\.0\.1)|localhost):\d+$/.test(req.headers.host))) {
     return reply(403, {});
   }
