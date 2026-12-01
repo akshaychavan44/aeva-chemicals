@@ -10,6 +10,9 @@
     return /^(https?:|mailto:|tel:|#|[\w./-])/i.test(s) && !/^\s*javascript:/i.test(s) ? esc(s) : "#";
   };
   const mail = (subject, to = EMAIL) => `mailto:${to}?subject=${encodeURIComponent(subject)}`;
+  // careers links open a Gmail compose window in a new tab instead of the visitor's default mail app
+  const gmail = (subject, to = EMAIL) => `https://mail.google.com/mail/?${new URLSearchParams({ view: "cm", fs: "1", to, su: subject })}`;
+  const GMAIL_ATTRS = 'target="_blank" rel="noopener"';
   const pad = n => String(n).padStart(2, "0");
   const slug = v => String(v ?? "").toLowerCase().replace(/[^a-z0-9]+/g, "");
   const list = v => (Array.isArray(v) ? v : []);
@@ -86,9 +89,9 @@
       const roles = list(d.roles);
       jobs.innerHTML = `<h2>Open roles</h2>`
         + (roles.length
-          ? roles.map(r => `<article class="job"><div><h3>${esc(r.title)}</h3><p class="job__meta">${esc(r.meta)}</p><p>${esc(r.description)}</p></div><a class="btn btn--light" href="${esc(mail(`${r.title} application`, email))}"><span class="roll">Apply</span></a></article>`).join("")
+          ? roles.map(r => `<article class="job"><div><h3>${esc(r.title)}</h3><p class="job__meta">${esc(r.meta)}</p><p>${esc(r.description)}</p></div><a class="btn btn--light" href="${esc(gmail(`${r.title} application`, email))}" ${GMAIL_ATTRS}><span class="roll">Apply</span></a></article>`).join("")
           : `<p class="careers__empty">There are no open roles right now.</p>`)
-        + `<p class="careers__note">Don't see your role? Send your CV to <a href="${esc(mail("Career inquiry", email))}">${esc(email)}</a>.</p>`;
+        + `<p class="careers__note">Don't see your role? Send your CV to <a href="${esc(gmail("Career inquiry", email))}" ${GMAIL_ATTRS}>${esc(email)}</a>.</p>`;
     }
   }
 
