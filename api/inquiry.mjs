@@ -85,7 +85,7 @@ async function sendInquiryEmails(details) {
       "Hello,", "",
       "Thank you for contacting Aeva Chemicals. Your inquiry has reached our team, and we reply within one working day.", "",
       "If you need to add anything, reply to this email or write to info@aevachemicals.com.", "",
-      "Aeva Chemicals", "https://aeva-chemicals.vercel.app",
+      "Aeva Chemicals", "https://www.aevachemicals.com",
     ].join("\n"),
   };
 

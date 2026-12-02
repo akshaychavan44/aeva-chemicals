@@ -10,7 +10,7 @@ The editor at `/admin/index.html` manages products and careers. Vercel hosts the
    - `CMS_ADMIN_EMAIL`: the client's admin email.
    - `CMS_ADMIN_PASSWORD`: a unique, randomly generated password of 10 to 20 characters. Use 20 characters when possible and store the value as a Vercel secret.
 3. Deploy the code containing `api/cms.mjs` on Vercel. The project uses the repository root and the **Other** framework preset. Redeploy whenever the server-side settings change.
-4. Open [the admin panel](https://aeva-chemicals.vercel.app/admin/index.html), sign in and save an edit. Reload the matching public page on the same Vercel domain to check it.
+4. Open [the admin panel](https://www.aevachemicals.com/admin/index.html), sign in and save an edit. Reload the matching public page on the same Vercel domain to check it.
 
 The login supports one administrator. The admin can change the password under Settings in the admin panel: the new password is stored as an scrypt hash in the `aeva_admin_auth` table and replaces `CMS_ADMIN_PASSWORD` for signing in, and every other session is signed out. If that password is forgotten, delete the row in `aeva_admin_auth` and sign in with `CMS_ADMIN_PASSWORD` again. `CMS_ADMIN_PASSWORD` is still required: it also signs the session cookies, so changing it in Vercel and redeploying signs everyone out. The admin session expires after eight hours. Each IP address gets five sign-in attempts per 15 minutes; after that, sign-in is refused until the 15 minutes pass. A successful sign-in resets the count. To unlock early, delete the rows in `aeva_rate_limits`.
 

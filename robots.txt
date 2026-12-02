@@ -2,4 +2,4 @@ User-agent: *
 Disallow: /admin/
 Disallow: /api/
 
-Sitemap: https://aeva-chemicals.vercel.app/sitemap.xml
+Sitemap: https://www.aevachemicals.com/sitemap.xml
