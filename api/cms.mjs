@@ -6,7 +6,7 @@ import { withInquiryTable } from "../lib/inquiries.mjs";
 import { clearAttempts, takeAttempt } from "../lib/rate-limit.mjs";
 
 const scrypt = promisify(scryptCallback);
-const editableKeys = new Set(["whatwedo", "careers"]);
+const editableKeys = new Set(["whatwedo", "careers", "sustainability"]);
 const sessionSeconds = 8 * 3600;
 const cookieName = "__Host-aeva-admin";
 const passwordLimits = { min: 10, max: 20 };

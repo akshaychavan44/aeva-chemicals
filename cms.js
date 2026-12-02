@@ -95,8 +95,19 @@
     }
   }
 
+  function renderSustainability(content, page) {
+    if (!content) return;
+    page.querySelectorAll("[data-sustainability-field]").forEach(node => {
+      const [section, field] = node.dataset.sustainabilityField.split(".");
+      const value = content[section]?.[field];
+      if (typeof value === "string") node.textContent = value;
+    });
+  }
+
   /* render whatever editable sections this page has */
   function render(content) {
+    const sustainability = document.querySelector('[data-cms="sustainability"]');
+    if (sustainability) renderSustainability(content.sustainability, sustainability);
     if (content.whatwedo && document.querySelector('[data-cms="whatwedo"]')) renderWhatWeDo(content.whatwedo);
     document.querySelectorAll('[data-cms="home_products"]').forEach(el => content.home_products && renderHomeProducts(content.home_products, el));
     document.querySelectorAll('[data-cms^="page_"]').forEach(el => renderProductPage(content[el.dataset.cms], el));

@@ -56,6 +56,25 @@
           help: "With no roles, the page says “There are no open roles right now.”",
           item: [T("title", "Job title"), T("meta", "Team and location", { help: "For example: Lab · Mumbai" }), A("description", "Short description")] },
       ] } },
+    { key: "sustainability", nav: "Sustainability", sub: "Page content", page: "../sustainability",
+      intro: "Edit the page headings, descriptions, and ESG bullet points.",
+      schema: { type: "object", fields: [
+        { key: "approach", label: "Circular approach", type: "object", fields: [T("label", "Section label"), T("title", "Heading"), A("text", "Introduction")] },
+        { key: "practice", label: "Sustainability in practice", type: "object", fields: [T("label", "Section label"), T("title", "Heading")] },
+        { key: "esg", label: "Environment, social and governance", type: "object", fields: [T("label", "Section label"), T("title", "Heading"), A("text", "Introduction")] },
+        { key: "commitment1", label: "Commitment 1", type: "object", fields: [A("text", "Description")] },
+        { key: "saving1", label: "Savings card 1", type: "object", fields: [T("title", "Heading"), A("text", "Description")] },
+        { key: "commitment2", label: "Commitment 2", type: "object", fields: [A("text", "Description")] },
+        { key: "saving2", label: "Savings card 2", type: "object", fields: [T("title", "Heading"), A("text", "Description")] },
+        { key: "commitment3", label: "Commitment 3", type: "object", fields: [A("text", "Description")] },
+        { key: "saving3", label: "Savings card 3", type: "object", fields: [T("title", "Heading"), A("text", "Description")] },
+        { key: "commitment4", label: "Commitment 4", type: "object", fields: [A("text", "Description")] },
+        { key: "saving4", label: "Savings card 4", type: "object", fields: [T("title", "Heading"), A("text", "Description")] },
+        { key: "environment", label: "Environment", type: "object", fields: [T("title", "Heading"), A("bullet1", "Bullet 1"), A("bullet2", "Bullet 2"), A("bullet3", "Bullet 3")] },
+        { key: "social", label: "Social", type: "object", fields: [T("title", "Heading"), A("bullet1", "Bullet 1"), A("bullet2", "Bullet 2"), A("bullet3", "Bullet 3")] },
+        { key: "governance", label: "Governance", type: "object", fields: [T("title", "Heading"), A("bullet1", "Bullet 1"), A("bullet2", "Bullet 2"), A("bullet3", "Bullet 3")] },
+        { key: "contact", label: "Contact section", type: "object", fields: [T("title", "Heading"), A("text", "Description")] },
+      ] } },
   ];
 
   /* ---------------- form builder ---------------- */

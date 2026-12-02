@@ -32,3 +32,7 @@ To email every new inquiry to the team and send the visitor a "we received your 
 - `INQUIRY_NOTIFY_FROM` (optional): the sender, for example `Aeva website <info@aevachemicals.com>`. Defaults to `SMTP_USER`; most providers only allow sending from the logged-in mailbox.
 
 Pressing Reply in the email answers the visitor directly. If the email fails, the inquiry is still saved in the admin panel.
+
+### Sustainability editor
+
+For an existing Neon database, run `neon/add-sustainability.sql` in the Neon SQL Editor before saving from **Admin → Sustainability**. New databases get the updated constraint from `neon/setup.sql`.

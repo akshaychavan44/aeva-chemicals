@@ -1,5 +1,5 @@
 create table if not exists aeva_content (
-  key text primary key check (key in ('whatwedo', 'home_products', 'page_aesop', 'page_aekomala', 'careers')),
+  key text primary key check (key in ('whatwedo', 'home_products', 'page_aesop', 'page_aekomala', 'careers', 'sustainability')),
   data jsonb not null,
   updated_at timestamptz not null default now()
 );

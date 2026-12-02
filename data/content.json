@@ -365,5 +365,71 @@
         "description": "Test raw materials and finished batches and issue certificates of analysis."
       }
     ]
+  },
+  "sustainability": {
+    "approach": {
+      "label": "Our circular approach",
+      "title": "Each step makes the next one cleaner.",
+      "text": "From the formula to the finished product, four commitments feed into each other."
+    },
+    "practice": {
+      "label": "Sustainability in practice",
+      "title": "Where the savings show up."
+    },
+    "esg": {
+      "label": "ESG",
+      "title": "Environment, social and governance.",
+      "text": "How responsible chemistry shows up across our business."
+    },
+    "commitment1": {
+      "text": "APEO-free and formaldehyde-free chemistry, safer for the people who make and use the products."
+    },
+    "saving1": {
+      "title": "Lower-temperature wash-off",
+      "text": "Our soaping agent washes loose dye off reactive-dyed cotton at lower temperatures, so mills heat less water."
+    },
+    "commitment2": {
+      "text": "Developed in line with global restricted-substance standards, with compliance documents available on request."
+    },
+    "saving2": {
+      "title": "Fewer baths",
+      "text": "Cleaner wash-off in fewer baths saves water and cuts the effluent a plant has to treat."
+    },
+    "commitment3": {
+      "text": "Consistent grades that work batch after batch, so plants avoid costly reworks."
+    },
+    "saving3": {
+      "title": "Made for your process",
+      "text": "Grades tuned to each plant's water, equipment and raw materials, so processes run the way they should."
+    },
+    "commitment4": {
+      "text": "Fewer reworks and baths mean less water, heating and effluent on every line."
+    },
+    "saving4": {
+      "title": "Tested before dispatch",
+      "text": "Every batch is tested in our lab before it leaves, so what you trial is what you get in bulk."
+    },
+    "environment": {
+      "title": "Environment",
+      "bullet1": "APEO-free and formaldehyde-free formulations",
+      "bullet2": "Lower-temperature wash-off",
+      "bullet3": "Right-first-time processing that saves water, energy and effluent"
+    },
+    "social": {
+      "title": "Social",
+      "bullet1": "Safer chemistry for the people who make and use the products",
+      "bullet2": "Technical support through trials, scale-up and every batch after",
+      "bullet3": "A growing team in Mumbai."
+    },
+    "governance": {
+      "title": "Governance",
+      "bullet1": "Every batch tested in our lab before dispatch",
+      "bullet2": "Batch QC and certificates of analysis",
+      "bullet3": "Compliance documents available on request"
+    },
+    "contact": {
+      "title": "Need our compliance documents?",
+      "text": "Ask us for the documents for any Aeva product, or tell us about the sustainability goals for your plant."
+    }
   }
 }
