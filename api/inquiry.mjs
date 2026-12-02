@@ -36,19 +36,28 @@ export default async function inquiry(req, res) {
       !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(body?.id || "")) return reply(400, {});
   // Hidden trap field: people never see it, form-filling bots do. Pretend success so bots don't adapt.
   if (body?.website) return reply(201, { received: true });
+  let failedStep = "database connection";
   try {
     const sql = neon(process.env.DATABASE_URL);
+    failedStep = "rate limit check";
     const wait = await takeAttempt(sql, req, "inquiry");
     if (wait) {
       res.setHeader("Retry-After", String(wait));
       return reply(429, {});
     }
+    failedStep = "save inquiry";
     const inserted = await withInquiryTable(sql, () => sql`insert into aeva_inquiries (id, details) values
       (${body.id}, ${JSON.stringify(details)}::jsonb) on conflict (id) do nothing returning id`);
     // Only a new row sends an email, so a retried submission doesn't notify twice.
+    failedStep = "send inquiry email";
     if (inserted.length) await sendInquiryEmails(details);
     return reply(201, { received: true });
-  } catch {
+  } catch (error) {
+    console.error("Inquiry submission failed", {
+      step: failedStep,
+      code: typeof error?.code === "string" ? error.code : undefined,
+      name: typeof error?.name === "string" ? error.name : undefined,
+    });
     return reply(503, {});
   }
 }
